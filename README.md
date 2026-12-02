@@ -9,6 +9,10 @@ browser. Imported workshop files stay in the browser.
 
 ## Recent reviewed changes
 
+Supported planar angle and rounded RHS/SHS mitres include both physical
+cut edges in the normal NC1 download. Other supported tube end profiles retain
+their verified exterior-envelope export.
+
 The problem report can include a selected STEP, DXF or NC1 file and a captured
 or saved screenshot in a local ZIP. Attach the reviewed ZIP to the GitHub issue
 if you choose to share it publicly.
@@ -94,7 +98,8 @@ This is a user-maintained preview, separate from the official SolidCraft website
 - Tube end profiles: a measured RHS/SHS stock frame and four H/U/V/O projected
   exterior envelopes, including corners, in ProCAM mode. Whole-curve/subdivision
   bounds and rounded records must fit the bounded 0.25 mm projection allowance. End-wall
-  bevel angles are not encoded; strict output refuses the non-V external cuts.
+  bevels are encoded for supported single-axis planar cuts. Other supported
+  profiles retain their exterior envelopes. Strict output refuses the non-V external cuts.
 
 The converter checks the current imported solid before output. Plate, I-mitre
 and I-cope output also reconstructs actual rounded NC1 geometry. Unsupported or

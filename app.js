@@ -1,10 +1,10 @@
-import { StepViewer } from './viewer.js?build=8d3b837c0a41';
-import { DxfPartReview } from './dxf_batch.js?build=8d3b837c0a41';
-import { nc1Zip } from './nc1_zip.js?build=8d3b837c0a41';
-import { DxfDrawingPreview } from './dxf_preview.js?build=8d3b837c0a41';
-import { NC1_OUTPUT_MODE, partMarkFromFilename } from './export_details.js?build=8d3b837c0a41';
-import { reporting } from './problem_report.js?build=8d3b837c0a41';
-const BUILD='8d3b837c0a41';
+import { StepViewer } from './viewer.js?build=a5a27e580a25';
+import { DxfPartReview } from './dxf_batch.js?build=a5a27e580a25';
+import { nc1Zip } from './nc1_zip.js?build=a5a27e580a25';
+import { DxfDrawingPreview } from './dxf_preview.js?build=a5a27e580a25';
+import { NC1_OUTPUT_MODE, partMarkFromFilename } from './export_details.js?build=a5a27e580a25';
+import { reporting } from './problem_report.js?build=a5a27e580a25';
+const BUILD='a5a27e580a25';
 const $=id=>document.getElementById(id);
 let viewer=null,drawingPreview=null,stepPreviewActive=false;
 const selectedCutLayers=new Set();
@@ -273,7 +273,11 @@ function startWorker(){
       if(analysis.family==='PLATE')fields.splice(0,fields.length,['Plate face',mm(analysis.length_mm)+' × '+mm(analysis.height_mm)],['Thickness',mm(analysis.wall_mm)],['Round through-holes',String(analysis.holes.length)],['Internal through-contours',String(analysis.internal_contours)]);
       if(analysis.section_cuts){fields.push(['Internal through-cuts',String(analysis.section_cuts.faces.reduce((n,f)=>n+f.region.holes.length,0))],['Notched faces',analysis.section_cuts.faces.filter(f=>f.external_changed).map(f=>f.face.toUpperCase()).join(' / ')||'None']);}
       if(analysis.end_copes?.length)fields.push(['End copes',String(analysis.end_copes.length)]);
-      if(analysis.tube_end_profiles){fields.push(['Cutting outlines','4 · H / U / V / O'],['Profile allowance','0.25 mm · ProCAM']);}
+      const tubeBevels=analysis.tube_end_profiles?.planar_bevels&&!analysis.holes?.length&&!analysis.edge_slots?.length&&!analysis.end_copes?.length;
+      if(analysis.tube_end_profiles){
+        fields.push(['Cutting outlines','4 · H / U / V / O']);
+        fields.push(tubeBevels?['End cuts','Planar · through-wall bevel']:['Profile allowance','0.25 mm · ProCAM']);
+      }
       if(analysis.mitres){
         fields[1][0]='Overall finished length';
         const angles=analysis.mitres.angles_deg.map(x=>(Math.abs(x)<0.0005?0:x).toFixed(3)+'°');
@@ -289,7 +293,8 @@ function startWorker(){
       if(analysis.end_copes?.length)$('face-guide').textContent+=' End copes: X=0 stays at the retained square web end. Flange outlines can start beyond that nominal origin. The coordinate table shows each back-wall X and web-floor q. Cope checks use fixed 0.002 mm comparison; the mitre control does not change it. No kerf or automatic relief is added.';
       if(analysis.family==='PLATE')$('face-guide').textContent='Plate V is the face toward −Y. NC1 X/q start at the minimum X/up of the enclosing rectangle. X increases right, q increases up in the face-on V view. No kerf is added. Check this origin and cutting direction. Camera movement does not change coordinates. Plate checks use a fixed 0.002 mm total budget; the mitre control applies to I-sections only.';
       if(analysis.source_frame){const vec=p=>'('+p.map(v=>Number(v.toFixed(6))).join(', ')+')';$('face-guide').textContent+=' Stock-aligned preview. Original STEP length vector '+vec(analysis.source_frame.length)+'; up vector '+vec(analysis.source_frame.up)+'. Measured stock axes stay aligned; use the tube face/end choices above to change the working frame.';}
-      if(analysis.tube_end_profiles)$('face-guide').textContent+=' ProCAM four-face exterior profiles: X=0 is the nearest retained exterior point, shared by all faces. Corner envelopes are included; opposite faces keep the same q direction. The orange outline on a face view is its NC1 cutting envelope. End-wall bevel angles are not encoded. Strict output is blocked. No kerf or stock allowance is added.';
+      if(tubeBevels)$('face-guide').textContent+=' This planar tube exports the cut angles and both edges through the wall. The orange outline shows the projected exterior profile. No kerf or stock allowance is added.';
+      else if(analysis.tube_end_profiles)$('face-guide').textContent+=' ProCAM four-face exterior profiles: X=0 is the nearest retained exterior point, shared by all faces. Corner envelopes are included; opposite faces keep the same q direction. The orange outline on a face view is its NC1 cutting envelope. No kerf or stock allowance is added.';
       if(analysis.section_cuts)$('face-guide').textContent+=' Flat-wall openings/notches: intact square stock end, 400 mm body diagonal maximum, total 0.002 mm verification. The mitre allowance does not relax these checks.';
       for(const b of document.querySelectorAll('[data-view]'))b.hidden=b.dataset.view!=='iso'&&!analysis.working_faces.some(f=>f.face===b.dataset.view);
       for(const id of ['si-face','pu-face']){$(id).replaceChildren();for(const f of analysis.working_faces.filter(f=>f.machining)){const opt=document.createElement('option');opt.value=f.face;opt.textContent=f.face.toUpperCase();$(id).append(opt);}}

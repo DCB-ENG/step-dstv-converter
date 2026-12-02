@@ -1,10 +1,10 @@
 {
   "version": "0.1.0",
-  "build": "8d3b837c0a41",
+  "build": "a5a27e580a25",
   "files": [
     {
       "path": "app.js",
-      "sha256": "60c3ee8e2315645420358fbbf04113e07db93662fb47d553e374d8be73116371"
+      "sha256": "48614b2d48640d3c22db90b22b99f75e60cf1227f02d871cbd726cbf0631df94"
     },
     {
       "path": "dxf_batch.js",
@@ -24,7 +24,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "0f2a398fb5050823b3f03765385a754c172c84bda7c303dc7cfce91742515698"
+      "sha256": "8745e88ebecb3b74d14ad845526de028b3567fac5abd68658ed8203717e604e4"
     },
     {
       "path": "LICENSE-APACHE",
@@ -52,7 +52,7 @@
     },
     {
       "path": "pkg/step_dstv_core_bg.wasm",
-      "sha256": "94e74a03ec3f49874f801085fef7c0c4623e82bf750f83d432e39b450e279eb4"
+      "sha256": "13c12ab5bf56630c10c9001069518b26969388bead9127c28ea0b0e0439cb357"
     },
     {
       "path": "pkg/step_dstv_core_bg.wasm.d.ts",
@@ -60,11 +60,11 @@
     },
     {
       "path": "problem_report.js",
-      "sha256": "20f542f4804a859b61e1eb9d1365262af73d65ee4abfce7dcc07bd02cf3b5338"
+      "sha256": "44e2d5bddaf8ea995edb9c28b13384f0a4730cf9c18f3fe333d73cb2ca15a302"
     },
     {
       "path": "report_attachments.js",
-      "sha256": "a7c008a1c8579c5a3ae9c2557cf9b5c7ead10f859f25183ffe54292de0474408"
+      "sha256": "6a4c116511ce13c196674762d275b90702f03fdb9d4a45d485f53bc49744942f"
     },
     {
       "path": "report_diagnostics.js",
@@ -76,7 +76,7 @@
     },
     {
       "path": "SOURCE-NOTICE.md",
-      "sha256": "ca85527191ae14d6d3f431a47019c8c40eab1decfdc110f8c157542157aee385"
+      "sha256": "57d8520754999bf29b9e79eb49ac49f84b16711c1420d78b1964d4ddf4fb7a87"
     },
     {
       "path": "step_detection.js",
@@ -116,7 +116,7 @@
     },
     {
       "path": "worker.js",
-      "sha256": "fb0fad83aef8d3c4eed4d969fd7fb7a6bb954694e1e1021e1d6a85ba853ee48d"
+      "sha256": "5143bc046e7e5b5e1712f9b24f9b1fc9fd807a23c7827972afb581d0b8723c73"
     }
   ]
 }

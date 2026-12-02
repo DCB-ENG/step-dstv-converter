@@ -230,6 +230,16 @@ tube, channel and angle routes, and mitred or coped I-sections, retain the
 16-hole limit. Up to 16 bounded angle edge slots are supported. Enclosed section
 pockets and other unrecognised cuts are refused.
 
+## Planar angle and tube mitres
+
+The normal download action checks for planar mitres on supported equal- and
+unequal-leg angles and rounded-corner RHS/SHS. The matching NC1 uses signed ST
+end angles and explicit AK through-wall bevel fields. The export rechecks the
+actual rounded records against both physical cut edges. Angle mitres require
+a single-axis plane at each end and continuous, unmachined legs. Rounded tube
+mitres require single-axis planar ends and continuous walls. The capability is
+limited to the verified ProCAM export path. Fabrication acceptance is separate.
+
 ## Profiled RHS/SHS ends: four-face ProCAM route
 
 A separate bounded route measures a unique rigid stock frame, constant walls
@@ -253,7 +263,7 @@ the exterior or matched as constant-wall/tangent cutter partners. Hidden pockets
 separate bores, internal loops, side cuts, ambiguous frames and unknown surfaces
 are refused. Strict M output refuses these non-V external cuts.
 
-End-wall bevel angles are not encoded. This route certifies the projected
+For other supported end profiles this route certifies the projected
 exterior cutting envelopes, not a reconstructed 3D machined-end solid. The
 preview shows the measured source frame and an orange envelope on each face
 view; explicit orientation confirmation is required. New NC1 comments identify
