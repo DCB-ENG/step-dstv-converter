@@ -1,5 +1,5 @@
-import {DiagnosticHistory,formatReport,githubDraftUrl} from './report_diagnostics.js?build=a5a27e580a25';
-import {sourceFilename,reportZip,capturePreview,screenshotFile} from './report_attachments.js?build=a5a27e580a25';
+import {DiagnosticHistory,formatReport,githubDraftUrl} from './report_diagnostics.js?build=e52608661bd1';
+import {sourceFilename,reportZip,capturePreview,screenshotFile} from './report_attachments.js?build=e52608661bd1';
 const $=id=>document.getElementById(id);
 const failureButton=document.createElement('button');failureButton.id='report-failure';failureButton.type='button';failureButton.className='button quiet report-failure';failureButton.textContent='Report this problem';failureButton.hidden=true;$('status').after(failureButton);
 const history=new DiagnosticHistory({build:$('report-panel').dataset.build,userAgent:navigator.userAgent});

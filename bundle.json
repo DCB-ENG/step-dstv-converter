@@ -1,10 +1,10 @@
 {
   "version": "0.1.0",
-  "build": "a5a27e580a25",
+  "build": "e52608661bd1",
   "files": [
     {
       "path": "app.js",
-      "sha256": "48614b2d48640d3c22db90b22b99f75e60cf1227f02d871cbd726cbf0631df94"
+      "sha256": "041fa879f9513b4b50625c5a9025f01ae13bcc19d0db1eb93764e739a2ad9684"
     },
     {
       "path": "dxf_batch.js",
@@ -24,7 +24,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "8745e88ebecb3b74d14ad845526de028b3567fac5abd68658ed8203717e604e4"
+      "sha256": "66af82eab02d86daeb644fc506c5bfa8133a4c5ce9ba2f85cbd4b6fc098c9af3"
     },
     {
       "path": "LICENSE-APACHE",
@@ -60,11 +60,11 @@
     },
     {
       "path": "problem_report.js",
-      "sha256": "44e2d5bddaf8ea995edb9c28b13384f0a4730cf9c18f3fe333d73cb2ca15a302"
+      "sha256": "65b22d16d7b896b42741efd34ce5907775d25b4bd16a175a252495f80224e14d"
     },
     {
       "path": "report_attachments.js",
-      "sha256": "6a4c116511ce13c196674762d275b90702f03fdb9d4a45d485f53bc49744942f"
+      "sha256": "7a7be66f7c9941210e34907ddb5c00c5dfc4abade94c39921cab1381d74c3700"
     },
     {
       "path": "report_diagnostics.js",
@@ -116,7 +116,7 @@
     },
     {
       "path": "worker.js",
-      "sha256": "5143bc046e7e5b5e1712f9b24f9b1fc9fd807a23c7827972afb581d0b8723c73"
+      "sha256": "26f900b7c5ac735d79b1ac15a68ca051b1d86f0654e5d116276772cda1255035"
     }
   ]
 }

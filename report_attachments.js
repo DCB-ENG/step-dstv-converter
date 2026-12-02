@@ -1,6 +1,6 @@
 // Explicit local report attachments. This module never sends data or changes
 // geometry. Original File bytes are kept separate from automatic diagnostics.
-import {zipStored} from './nc1_zip.js?build=a5a27e580a25';
+import {zipStored} from './nc1_zip.js?build=e52608661bd1';
 export const MAX_SOURCE_BYTES=10*1024*1024,MAX_SCREENSHOT_BYTES=8*1024*1024;
 export function sourceFilename(file){
   const extension=String(file?.name??'').match(/\.(step|stp|dxf|nc1)$/i)?.[1].toLowerCase();

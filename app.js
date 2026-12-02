@@ -1,10 +1,10 @@
-import { StepViewer } from './viewer.js?build=a5a27e580a25';
-import { DxfPartReview } from './dxf_batch.js?build=a5a27e580a25';
-import { nc1Zip } from './nc1_zip.js?build=a5a27e580a25';
-import { DxfDrawingPreview } from './dxf_preview.js?build=a5a27e580a25';
-import { NC1_OUTPUT_MODE, partMarkFromFilename } from './export_details.js?build=a5a27e580a25';
-import { reporting } from './problem_report.js?build=a5a27e580a25';
-const BUILD='a5a27e580a25';
+import { StepViewer } from './viewer.js?build=e52608661bd1';
+import { DxfPartReview } from './dxf_batch.js?build=e52608661bd1';
+import { nc1Zip } from './nc1_zip.js?build=e52608661bd1';
+import { DxfDrawingPreview } from './dxf_preview.js?build=e52608661bd1';
+import { NC1_OUTPUT_MODE, partMarkFromFilename } from './export_details.js?build=e52608661bd1';
+import { reporting } from './problem_report.js?build=e52608661bd1';
+const BUILD='e52608661bd1';
 const $=id=>document.getElementById(id);
 let viewer=null,drawingPreview=null,stepPreviewActive=false;
 const selectedCutLayers=new Set();

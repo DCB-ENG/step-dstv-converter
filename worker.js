@@ -1,7 +1,7 @@
-import init,{BrowserConversion,BrowserPlate,BrowserPlateBatch,BrowserStepAssembly,browser_assembly_sample,browser_step_preview,browser_plate_sample,browser_profile_sample} from './pkg/step_dstv_core.js?build=a5a27e580a25';
-import {detectStep} from './step_detection.js?build=a5a27e580a25';
-import {parseDxfPreview} from './dxf_preview.js?build=a5a27e580a25';
-import {identicalPartGroups,exportBatchFiles} from './identical_parts.js?build=a5a27e580a25';
+import init,{BrowserConversion,BrowserPlate,BrowserPlateBatch,BrowserStepAssembly,browser_assembly_sample,browser_step_preview,browser_plate_sample,browser_profile_sample} from './pkg/step_dstv_core.js?build=e52608661bd1';
+import {detectStep} from './step_detection.js?build=e52608661bd1';
+import {parseDxfPreview} from './dxf_preview.js?build=e52608661bd1';
+import {identicalPartGroups,exportBatchFiles} from './identical_parts.js?build=e52608661bd1';
 let conversion=null,batch=null,parts=[],activePart=0,batchKind=null;
 function clearConversion(){conversion?.free();conversion=null;batch=null;parts=[];activePart=0;batchKind=null;}
 function writeJobNumber(text, jobNumber = '') {
@@ -15,8 +15,8 @@ function writeJobNumber(text, jobNumber = '') {
   if (!prefix) throw Error('The generated NC1 lacks a blank order identification field.');
   return prefix + value + text.slice(prefix.length);
 }
-await init({module_or_path:new URL('./pkg/step_dstv_core_bg.wasm?build=a5a27e580a25',import.meta.url)});
-self.postMessage({type:'ready',build:'a5a27e580a25'});
+await init({module_or_path:new URL('./pkg/step_dstv_core_bg.wasm?build=e52608661bd1',import.meta.url)});
+self.postMessage({type:'ready',build:'e52608661bd1'});
 self.onmessage=({data})=>{
   const {id,type}=data;
   let loadedText;
